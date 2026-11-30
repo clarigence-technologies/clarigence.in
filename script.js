@@ -165,8 +165,10 @@ document.querySelectorAll('.contact-form').forEach(form => {
       }
       if (result?.success !== true && result?.success !== 'true') throw new Error('Email service did not accept the enquiry');
       form.reset();
-      notify('Thank you. Your enquiry has been accepted for email delivery. We’ll be in touch to discuss your project.', 'success');
+      notify('Thank you! We’ve received your enquiry and will get back to you soon to discuss your project.', 'success');
       status.focus();
+      // Sends only the chosen service, never the visitor's details. A failure here must not look like a failed enquiry.
+      try { window.gtag?.('event', 'generate_lead', {service: values.service}); } catch {}
     } catch {
       offerEmailFallback('We couldn’t confirm your enquiry. Your details are still in the form.');
     } finally {
